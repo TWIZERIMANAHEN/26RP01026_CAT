@@ -1,0 +1,44 @@
+name: campushelp-cat1-26rp01026
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: campushelp:cat1
+    container_name: campushelp-cat1-26rp01026-api
+    hostname: campushelp-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+    ports:
+      - "18080:8080"
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 2s
+      retries: 3
+      start_period: 3s
+    networks:
+      campushelp-net:
+        ipv4_address: 172.30.26.10
+
+networks:
+  campushelp-net:
+    name: campushelp-cat1-26rp01026-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.26.0/24
+          gateway: 172.30.26.1

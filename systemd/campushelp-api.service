@@ -1,0 +1,28 @@
+[Unit]
+Description=CampusHelp Student Support API
+After=network.target
+
+[Service]
+Type=simple
+User=campushelp_svc
+Group=campushelp_ops
+WorkingDirectory=/opt/campushelp-cat1-26rp01026/app
+Environment=NODE_ENV=production
+Environment=PORT=18081
+ExecStart=/usr/bin/node /opt/campushelp-cat1-26rp01026/app/server.js
+Restart=on-failure
+RestartSec=2
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

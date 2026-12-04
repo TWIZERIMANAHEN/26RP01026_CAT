@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: campushelp-config
+  namespace: campushelp
+data:
+  NODE_ENV: production
+  PORT: "8080"

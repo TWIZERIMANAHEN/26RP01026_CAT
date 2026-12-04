@@ -1,0 +1,6 @@
+.git
+.gitignore
+*.zip
+report
+node_modules
+*.log
