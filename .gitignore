@@ -1,6 +1,5 @@
 node_modules/
-report/*.pdf
-report/*.zip
+report/
 *.log
 .env
 .DS_Store

@@ -15,6 +15,7 @@ This demonstration has no database, authentication, or durable ticket storage. D
 
 ```bash
 node --test app/server.test.js
+./scripts/test-in-docker.sh
 docker compose up --build -d
 curl --fail http://127.0.0.1:18080/healthz
 docker compose ps
@@ -37,19 +38,25 @@ The script creates a locked service account, an operator group, restricted file 
 
 ## Kubernetes
 
+From Ubuntu/WSL, install the checksum-verified local cluster tools:
+
+```bash
+bash ./scripts/provision-kind-ubuntu.sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
 Build the image and make it available to the selected cluster before applying the manifests. For a local kind cluster:
 
 ```bash
-kind create cluster --name campushelp-cat1
+kind create cluster --name campushelp-cat1-26rp01026
 docker build -t campushelp:cat1 .
-kind load docker-image campushelp:cat1 --name campushelp-cat1
-kubectl apply -f kubernetes/namespace.yaml
-kubectl apply -f kubernetes/configmap.yaml -f kubernetes/deployment.yaml -f kubernetes/service.yaml
-kubectl -n campushelp rollout status deployment/campushelp-api
+kind load docker-image campushelp:cat1 --name campushelp-cat1-26rp01026
+bash ./scripts/deploy-kubernetes.sh
+bash ./scripts/scale-kubernetes.sh 3
 kubectl -n campushelp port-forward service/campushelp-api 18082:80
 ```
 
-In another terminal, check `http://127.0.0.1:18082/healthz`. Scale with `kubectl -n campushelp scale deployment/campushelp-api --replicas=3`.
+In another terminal, check `http://127.0.0.1:18082/healthz`.
 
 ## Network checks
 
