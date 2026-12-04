@@ -7,6 +7,9 @@ metadata:
     app.kubernetes.io/name: campushelp-api
 spec:
   replicas: 2
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 120
+  minReadySeconds: 2
   selector:
     matchLabels:
       app.kubernetes.io/name: campushelp-api
